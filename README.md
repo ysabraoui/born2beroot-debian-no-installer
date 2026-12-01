@@ -1,6 +1,6 @@
-# Encrypted LVM Debian 13 from scratch with debootstrap in VirtualBox
+# Born2beRoot without the Debian GUI installer (the Arch way™)
 
-A step-by-step guide to building a minimal Debian server by hand: LUKS encryption, LVM inside it, an unencrypted `/boot`, GRUB on a BIOS/MBR disk, SSH on port 4242 and a sudo user.
+Build an encrypted, minimal Debian server from a terminal: LUKS, LVM, `debootstrap`, SSH on port 4242 and a sudo user.
 
 Written for the Born2beRoot subject, version 5.1, and tested with VirtualBox 7.0 on an x86_64 host and Debian 13 (trixie), BIOS/MBR (EFI off). The steps are not tied to those versions: the release name is read from the live ISO instead of being typed in, so a newer release should follow the same steps.
 
