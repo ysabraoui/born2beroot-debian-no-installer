@@ -120,7 +120,7 @@ flowchart LR
 Everything this guide creates on the host lives in one folder, `~/goinfre/born2beroot/`: the ISO, the VM's settings file and logs, its disk, and the clone from section 9. To clean up, unregister the VMs with `VBoxManage unregistervm "$VM" --delete` (and the same for the `-eval` clone), then delete the folder.
 
 > [!NOTE]
-> **Not on a 42 cluster machine?** `~/goinfre` is only the 42 convention for a big, non-synced folder. On your own computer it is just a folder that gets created for you, so every command here works as written. If you would rather keep the files somewhere else, change `DIR`, and change it in all three places where it is set: 2.1, 9 and 10.
+> **Not on a 42 cluster machine?** `~/goinfre` is only the 42 convention for a big, non-synced folder. On your own computer it is just a folder that gets created for you, so every command here works as written.
 
 ### 2.1 Download the live ISO
 
