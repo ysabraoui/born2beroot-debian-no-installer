@@ -832,21 +832,25 @@ You should land in a shell without being asked for the account password. If you 
 
 ### 8.7 Optional: copy files with scp
 
-You will write `monitoring.sh` later, and typing it straight into the VM with `nano` is a poor way to do it: no comfortable editor, and no easy way to debug. Write and test it on your host with your favorite editor instead, and once it works, copy it to the VM with `scp`. It copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM. Do it before section 9, because files you send are written to the VM's disk.
+You will write `monitoring.sh` later, and typing it straight into the VM with `nano` is a poor way to do it: no comfortable editor, and no easy way to debug. Write and test it on your host with your favorite editor instead, and copy it to the VM once it works. `scp` is how you do that. It copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM. Copy before section 9, because files you send are written to the VM's disk.
 
 The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
 
 > [!IMPORTANT]
-> Replace `jdoe` with your own login in the command below.
+> Replace `jdoe` with your own login in the commands below.
 
 > [!NOTE]
 > **Run on the host**
 >
 > ```bash
-> scp -P 2222 monitoring.sh jdoe@localhost:
+> echo "hello from the host" > hello.txt
+> scp -P 2222 hello.txt jdoe@localhost:
+> scp -P 2222 jdoe@localhost:hello.txt back.txt
 > ```
 
-This puts `monitoring.sh` in the VM's home directory. Swap the two arguments to copy the other way. The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`. Add `-r` to copy a directory. The script reports the machine it runs on, so run it once inside the VM to check the real numbers.
+The first `scp` sends `hello.txt` to the VM, and the second brings it back as `back.txt`. The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`. Add `-r` to copy a directory.
+
+When your script is ready, the same command sends it: `scp -P 2222 monitoring.sh jdoe@localhost:`. Run it once inside the VM too, because it reports the numbers of the machine it runs on.
 
 ## 9. Signature and clone
 
