@@ -38,7 +38,7 @@ The Debian installer works fine. This guide exists because building the system b
 
 - Every phase starts with a small variables block. Variables vanish when you open a new shell, enter the chroot or reconnect over SSH, so re-paste the block whenever that happens.
 - A banner such as "📍 Live ISO, as root" tells you where a step runs.
-- `jdoe` is a placeholder for your own login. Three steps need you to change it before you paste: 6.2, 8.2 and 8.6.
+- `jdoe` is a placeholder for your own login. Four steps need you to change it before you paste: 6.2, 8.2, 8.6 and 8.7.
 - If something goes wrong and you want to start over from zero, [section 10](#10-start-over) has the commands that wipe the VM and keep the ISO.
 
 ### Terms you should know
@@ -586,12 +586,15 @@ apt -y install grub-pc
 apt -y install linux-image-amd64
 ```
 
-Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
+Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk, set its menu timeout to 0 and generate its config:
 
 ```bash
 grub-install --target=i386-pc /dev/sda
+sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=0/' /etc/default/grub
 update-grub
 ```
+
+With a timeout of 0, GRUB boots the default entry straight away instead of showing a menu with a single useful choice. The `sed` has to run before `update-grub`, because that command bakes the value into `grub.cfg`. If you ever need to edit the kernel line or pick another entry, you can't do it from this menu anymore: use the live ISO recovery routine from the intro instead.
 
 ### 6.11 Network
 
@@ -829,6 +832,39 @@ You should land in a shell without being asked for the account password. If you 
 
 > [!NOTE]
 > No config tinkering needed in `/etc/ssh`: sshd accepts keys out of the box.
+
+### 8.7 Optional: copy files with scp
+
+**📍 Host terminal**
+
+`scp` copies files over the same SSH connection, so the VM needs nothing extra: it comes with the `openssh-server` you installed in 6.7. Run it on the host, never inside the VM, because the NAT forward only goes from the host into the VM. Files you send are written to the VM's disk, so finish all your copying before section 9.
+
+> [!IMPORTANT]
+> Replace `jdoe` with your own login in the commands below.
+
+Send a file to the VM:
+
+```bash
+echo "hello from the host" > hello.txt
+scp -P 2222 hello.txt jdoe@localhost:
+```
+
+Then receive it back under a new name and check it:
+
+```bash
+scp -P 2222 jdoe@localhost:hello.txt hello-back.txt
+cat hello-back.txt
+```
+
+The pattern is `scp [options] source destination`, and whichever side starts with `login@host:` is the VM. A path after the colon is relative to your home directory on the VM, and an empty path means the home directory itself. You log in the same way as with `ssh`: with the password from 6.8, or with no prompt if you did 8.6. Three details to remember:
+
+- The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`.
+- Add `-r` to copy a directory, for example `scp -P 2222 -r mydir jdoe@localhost:`.
+- `scp` overwrites the destination without asking.
+
+As a normal user you can only write inside your own home directory. To put a file somewhere like `/usr/local/bin`, send it to your home directory first, then move it into place with `sudo mv` inside the VM.
+
+When you are done, remove the test files with `rm hello.txt hello-back.txt` on the host and `ssh -p 2222 jdoe@localhost rm hello.txt` for the copy on the VM.
 
 ## 9. Signature and clone
 
