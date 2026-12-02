@@ -835,14 +835,12 @@ You should land in a shell without being asked for the account password. If you 
 
 ### 8.7 Optional: copy files with scp
 
-`scp` copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Copy before section 9, because files you send are written to the VM's disk.
+`scp` copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM. Copy before section 9, because files you send are written to the VM's disk.
 
-The syntax is `scp source destination`. The side that starts with `user@address:` is the other machine, and a path after the colon is relative to that machine's home directory (an empty path means the home directory itself). Every command below sits in a box that says where it runs: a blue **host** box or a green **guest** box. The guest is the VM, so run those in your SSH session from 8.2.
+The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
 
 > [!IMPORTANT]
-> Replace `jdoe` with your VM login, and `hostuser` with your login on the host.
-
-**From the host.** This always works:
+> Replace `jdoe` with your own login in the commands below.
 
 > [!NOTE]
 > **Run on the host**
@@ -854,25 +852,6 @@ The syntax is `scp source destination`. The side that starts with `user@address:
 > ```
 
 The first `scp` sends `hello.txt` to the VM, and the second brings it back as `back.txt`. The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`. Add `-r` to copy a directory.
-
-**From the guest.** This sends a file to the host:
-
-> [!TIP]
-> **Run on the guest (the VM)**
->
-> ```bash
-> echo "hello from the guest" > guest.txt
-> scp guest.txt hostuser@10.0.2.2:
-> ```
-
-`10.0.2.2` is how the VM sees the host in VirtualBox's NAT mode. The first time, type `yes` to accept the host's key, then enter the host password. This only works if the host runs an SSH server, which is often turned off on school computers. If it can't connect, pull the file from the host instead:
-
-> [!NOTE]
-> **Run on the host**
->
-> ```bash
-> scp -P 2222 jdoe@localhost:guest.txt .
-> ```
 
 ## 9. Signature and clone
 
