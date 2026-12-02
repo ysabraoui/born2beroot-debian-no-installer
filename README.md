@@ -832,7 +832,7 @@ You should land in a shell without being asked for the account password. If you 
 
 ### 8.7 Optional: copy files with scp
 
-You will write `monitoring.sh` later, and coding it straight in the VM is tedious: a terminal editor with zero configuration (be it nano, vim, whatever) and no easy way to debug. Write and test it on your host with your favorite editor, then copy it over with `scp`. This also keeps a safe copy: if you lose access to `~/goinfre` or something happens to the VM (a [section 10](#10-start-over) wipe, a broken disk), a script that only lives inside it is gone.
+You will write `monitoring.sh` later, and coding it straight in the VM is tedious: a terminal editor with zero configuration (be it vim, nano, whatever) and no easy way to debug. Write and test it on your host with your favorite editor, then copy it over with `scp`. This also keeps a safe copy: if you lose access to `~/goinfre` or something happens to the VM (a [section 10](#10-start-over) wipe, a broken disk), a script that only lives inside it is gone.
 
 Here is how `scp` works. It copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM, and copy before section 9, because files you send are written to the VM's disk. The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
 
@@ -912,7 +912,7 @@ Then go back to [section 2.1](#21-download-the-live-iso). The download is skippe
 
 The installed system is deliberately bare. Install what you will need for the rest of the subject:
 
-- **A text editor:** you need one to edit the config files for the password policy and the sudo rules. Install it with `sudo apt install nano`, or `vim` if you prefer it.
+- **A text editor:** you need one to edit the config files for the password policy and the sudo rules. Install it with `sudo apt install vim`, or `nano` if you prefer it.
 - **`man`:** install it with `sudo apt install man-db` when you need the manuals.
 - **User and group management:** 6.8 used `groupadd` and `useradd` for you, but the defense asks you to create a new user and assign it to a group, so read about these five: `useradd`, `usermod`, `groupadd`, `userdel` and `groupdel`. Know how to create a user and a group, put a user into a group (and what happens to their existing groups if you forget `-a` with `usermod -G`), and remove both again.
 - **`cron`:** the subject wants `monitoring.sh` to broadcast to all terminals (with `wall`) at startup and then every 10 minutes, and nothing on the minimal system runs it for you. Install it with `sudo apt install cron`, as the subject suggests ("take a look at `cron`").
