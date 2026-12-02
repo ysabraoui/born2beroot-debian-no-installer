@@ -382,7 +382,7 @@ mkswap "/dev/$VG/swap"
 swapon "/dev/$VG/swap"
 ```
 
-If either command fails with an error mentioning `/dev//swap` (two slashes), `VG` is not set in this shell. Go back to [4.0](#40-set-the-variables), paste the block for your layout, and redo 4.6 from the top.
+If either command fails, then `VG` is not set in this shell. Go back to [4.0](#40-set-the-variables), paste the block for your layout, and redo 4.6 from the top.
 
 Turning swap on now is not just tidiness. `genfstab` in section 5 reports what is active, and it needs to see swap.
 
