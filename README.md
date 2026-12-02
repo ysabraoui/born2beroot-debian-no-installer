@@ -115,7 +115,7 @@ flowchart LR
 
 **📍 Host terminal**
 
-Everything this guide creates on the host lives in one folder, `~/goinfre/born2beroot/`: the ISO, the VM's settings file and logs, its disk, and the clone from section 9. To clean up, unregister the VMs with `VBoxManage unregistervm "$VM" --delete` (and the same for the `-eval` clone), then delete the folder.
+Everything this guide creates on the host lives in one folder, `~/goinfre/born2beroot/`: the ISO, the VM's settings file and logs, its disk, and the clone from section 9. To clean up, unregister the VMs with `VBoxManage unregistervm "$VM" --delete` (and remove your evaluator clone the same way, or from the VirtualBox GUI), then delete the folder.
 
 > [!NOTE]
 > **Not on a 42 cluster machine?** `~/goinfre` is only the 42 convention for a big, non-synced folder. On your own computer it is just a folder that gets created for you, so every command here works as written.
@@ -885,7 +885,7 @@ Paste the result into `signature.txt`. Then make the clone the evaluator will us
 <details>
 <summary>Wipe the VM and start from zero</summary>
 
-If something went wrong and the VM is beyond saving and you want a clean slate, this deletes the VM, its disk and the evaluator clone (if you already made one). The ISO stays where it is, so you do not download it again.
+If something went wrong and the VM is beyond saving and you want a clean slate, this deletes the VM and its disk. The ISO stays where it is, so you do not download it again. It does not touch the evaluator clone from section 9: if you made one, deleting it is up to you (in the VirtualBox GUI, right-click it, then **Remove**, then **Delete all files**).
 
 **📍 Host terminal**
 
@@ -896,15 +896,13 @@ VM=b2b-debian
 VBoxManage controlvm "$VM" poweroff
 while VBoxManage showvminfo "$VM" --machinereadable 2>/dev/null |
       grep -Eq '^VMState="(running|paused|stopping|saving)"'; do sleep 1; done
-for name in "${VM}-eval" "$VM"; do
-  VBoxManage unregistervm "$name" --delete
-  VBoxManage showvminfo "$name" >/dev/null 2>&1 || rm -rf "${DIR:?}/${name:?}"
-done
+VBoxManage unregistervm "$VM" --delete
+VBoxManage showvminfo "$VM" >/dev/null 2>&1 || rm -rf "${DIR:?}/${VM:?}"
 ```
 
-`cd ~` first, in case your shell is inside a folder that is about to be deleted. `controlvm poweroff` returns before the VM has really stopped, so the `while` loop waits until it has. Unregistering a VM that is still shutting down fails, and deleting its folder anyway is what leaves a ghost "Inaccessible" entry in VirtualBox.
+`cd ~` first, in case your shell is inside the folder that is about to be deleted. `controlvm poweroff` returns before the VM has really stopped, so the `while` loop waits until it has. Unregistering a VM that is still shutting down fails, and deleting its folder anyway is what leaves a ghost "Inaccessible" entry in VirtualBox.
 
-For the clone and then the VM, the loop runs `unregistervm --delete`, which removes the machine from VirtualBox together with its files. The `rm -rf` runs only if `VBoxManage` can no longer find the machine, so a failed unregister never leaves a registered VM without its folder. It also sweeps up anything left behind when the machine was never registered, for example when `createvm` failed halfway. The `poweroff` line fails if the VM is not running, and the `-eval` pass fails if you never made a clone, so some errors are expected: ignore them, but if the VM itself refuses to unregister, read the message and run the block again. The `${DIR:?}` and `${name:?}` parts make the command abort if a variable is empty, so a lost variable can never turn it into a `rm -rf` of the wrong folder. The ISO sits next to the VM folders in `$DIR` and is never touched.
+`unregistervm --delete` removes the VM from VirtualBox together with its files. The `rm -rf` runs only if `VBoxManage` can no longer find the VM, so a failed unregister never leaves a registered VM without its folder. It also sweeps up anything left behind when the VM was never registered, for example when `createvm` failed halfway. The `poweroff` line fails if the VM is not running, so that error is expected: ignore it, but if the unregister itself fails, read the message and run the block again. The `${DIR:?}` and `${VM:?}` parts make the command abort if a variable is empty, so a lost variable can never turn it into a `rm -rf` of the wrong folder. The ISO sits next to the VM folder in `$DIR` and is never touched.
 
 Then go back to [section 2.1](#21-download-the-live-iso). The download is skipped because the ISO is already there, and the rest of section 2 rebuilds the VM.
 
