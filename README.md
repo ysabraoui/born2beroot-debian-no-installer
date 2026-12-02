@@ -830,12 +830,23 @@ You should land in a shell without being asked for the account password. If you 
 > [!NOTE]
 > No config tinkering needed in `/etc/ssh`: sshd accepts keys out of the box.
 
-for scp section, when you can say that this will useful for them in order to
-copy files over to the VM, for example, instead of writing monitoring.sh in the
-VM directly, they should test it in the host machine comfortably using their
-favorite editor, make sure it works, and then copy it over, not be tortured
-having to write it with nano and then have no way to debug it etc
-don't make it this long though
+### 8.7 Optional: copy files with scp
+
+You will write `monitoring.sh` later, and typing it straight into the VM with `nano` is a poor way to do it: no comfortable editor, and no easy way to debug. Write and test it on your host with your favorite editor instead, and once it works, copy it to the VM with `scp`. It copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM. Do it before section 9, because files you send are written to the VM's disk.
+
+The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
+
+> [!IMPORTANT]
+> Replace `jdoe` with your own login in the command below.
+
+> [!NOTE]
+> **Run on the host**
+>
+> ```bash
+> scp -P 2222 monitoring.sh jdoe@localhost:
+> ```
+
+This puts `monitoring.sh` in the VM's home directory. Swap the two arguments to copy the other way. The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`. Add `-r` to copy a directory. The script reports the machine it runs on, so run it once inside the VM to check the real numbers.
 
 ## 9. Signature and clone
 
