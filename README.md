@@ -9,16 +9,13 @@ Written for the Born2beRoot subject, version 5.1, and tested with VirtualBox 7.0
 
 ## Why not just use the installer?
 
-The Debian installer works fine. This guide exists because building the system by hand shows you how each layer fits together, and because the manual way is safer than it looks.
+The Debian installer works fine. This guide exists because building the system by hand shows you how each layer fits together.
 
-- **No misclicks.** In the installer, a wrong menu entry or a skipped step can mean redoing the whole thing, and you may not notice until the end. Here you paste a block, and every phase ends with a command (`lsblk`, `fdisk -l`, `cat /mnt/etc/fstab`) that shows what you really got before you move on.
-- **No typos.** You never retype device names, sizes or config lines from memory. You copy them, and the variables block means each name is written exactly once.
-- **The same result every time.** Same names, same sizes, same layout, on every run. If something goes wrong, [section 10](#10-start-over) wipes the VM, and the second attempt is the same pastes again, not a new round of clicking.
+- **You know where everything came from.** After a GUI install, you can't easily tell which step created a given partition, user or config file. Here every component exists because of a command you ran, so you can trace anything on the machine back to the line that made it.
+- **Fewer ways to go wrong.** You run commands you can read, with an explanation next to each, instead of picking menu entries and retyping device names and sizes from memory. The variables block means each name is written once, and every phase ends with a command (`lsblk`, `fdisk -l`, `cat /mnt/etc/fstab`) that shows what you actually got before you move on. If something goes wrong, [section 10](#10-start-over) wipes the VM, and the second attempt is the same commands again, not a new round of clicking.
 - **It can even be faster.** Once you count the time spent scrolling through installer menus, reading every option and going back to fix a wrong choice, running a series of straightforward commands can take less time than the GUI install.
-- **No guesswork.** Every command has a reason and every installed package has a purpose. The steps were tested and analyzed, so nothing here is "run it and hope it works".
-- **You know where everything came from.** After a GUI install you look at the finished system and can't tell how each piece got there: which step created that partition, that user, that config file. Here every component exists because of a command you ran, so you can trace anything on the machine back to the line that made it, and inspect or understand it by reading that line.
-- **The most minimal Debian possible.** `--variant=minbase` is the smallest set debootstrap offers: the essential packages plus what `apt` needs, nothing else. The installer starts from a bigger default set and adds its own helper packages and recommended packages on top, even when you untick every task, and you only find out later what ended up on your machine. Here every extra package is one you typed yourself, so you can explain it. Fewer packages also means less to update and less to attack.
-- **It is a real skill.** When a server refuses to boot, the usual fix is to boot a live ISO, unlock the disk, activate LVM, enter a chroot and reinstall GRUB. You do exactly that here, so it won't be new to you the day you need it.
+- **A smaller system you can explain.** `--variant=minbase` installs only the essential packages plus what `apt` needs. A typical installer run starts from a larger default set and adds its own packages on top, so you can end up with software you never chose. Here every extra package is one you typed yourself, which also means less to update and less to attack.
+- **A recovery skill.** When a Linux system refuses to boot, the usual fix is to boot a live ISO, unlock the disk, activate LVM, enter a chroot and reinstall GRUB. You do exactly that here, so it won't be new to you the day you need it.
 - **Bragging rights.** You get to say you installed Debian the hardcore way.
 
 ## Contents
