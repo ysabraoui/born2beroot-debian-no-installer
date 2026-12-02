@@ -832,12 +832,14 @@ You should land in a shell without being asked for the account password. If you 
 
 ### 8.7 Optional: copy files with scp
 
-You will write `monitoring.sh` later, and typing it straight into the VM with `nano` is a poor way to do it: no comfortable editor, and no easy way to debug. Write and test it on your host with your favorite editor instead, and copy it to the VM once it works. `scp` is how you do that. It copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM. Copy before section 9, because files you send are written to the VM's disk.
+You will write `monitoring.sh` later, and coding it straight in the VM is tedious: a terminal editor with zero configuration (be it nano, vim, whatever) and no easy way to debug. Write and test it on your host with your favorite editor, then copy it over with `scp`.
 
-The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
+Here is how `scp` works. It copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM, and copy before section 9, because files you send are written to the VM's disk. The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
 
 > [!IMPORTANT]
 > Replace `jdoe` with your own login in the commands below.
+
+The commands below are only a demo of the syntax, you don't need to run them. Try them if you want to see `scp` work before you use it for real.
 
 > [!NOTE]
 > **Run on the host**
