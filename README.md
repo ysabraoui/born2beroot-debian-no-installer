@@ -586,15 +586,12 @@ apt -y install grub-pc
 apt -y install linux-image-amd64
 ```
 
-Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk, set its menu timeout to 0 and generate its config:
+Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
 
 ```bash
 grub-install --target=i386-pc /dev/sda
-sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=0/' /etc/default/grub
 update-grub
 ```
-
-With a timeout of 0, GRUB boots the default entry straight away instead of showing a menu with a single useful choice. The `sed` has to run before `update-grub`, because that command bakes the value into `grub.cfg`. If you ever need to edit the kernel line or pick another entry, you can't do it from this menu anymore: use the live ISO recovery routine from the intro instead.
 
 ### 6.11 Network
 
