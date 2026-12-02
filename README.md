@@ -915,11 +915,9 @@ The installed system is deliberately bare. Install what you will need for the re
 - **A text editor:** you need one to edit the config files for the password policy and the sudo rules. Install it with `sudo apt install nano`, or `vim` if you prefer it.
 - **`man`:** install it with `sudo apt install man-db` when you need the manuals.
 - **User and group management:** 6.8 used `groupadd` and `useradd` for you, but the defense asks you to create a new user and assign it to a group, so read about these five: `useradd`, `usermod`, `groupadd`, `userdel` and `groupdel`. Know how to create a user and a group, put a user into a group (and what happens to their existing groups if you forget `-a` with `usermod -G`), and remove both again.
-- **A scheduler for `monitoring.sh`:** the subject wants it to broadcast to all terminals (with `wall`) at startup and then every 10 minutes, and nothing on the minimal system runs it for you. Pick one of two options:
-  - **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
-  - **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
+- **`cron`:** the subject wants `monitoring.sh` to broadcast to all terminals (with `wall`) at startup and then every 10 minutes, and nothing on the minimal system runs it for you. Install it with `sudo apt install cron`, as the subject suggests ("take a look at `cron`").
 
-Whichever you pick, be ready to explain it at the defense.
+Be ready to explain at the defense how the script is scheduled.
 
 > [!IMPORTANT]
 > Once the password policy is in place, the subject requires you to change the passwords of the accounts on the machine, root included. The ones you set in 6.8 are placeholders. This does not include the disk encryption passphrase from 4.4, which stays as it is.
