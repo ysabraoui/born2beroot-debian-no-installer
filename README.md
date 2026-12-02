@@ -830,25 +830,12 @@ You should land in a shell without being asked for the account password. If you 
 > [!NOTE]
 > No config tinkering needed in `/etc/ssh`: sshd accepts keys out of the box.
 
-### 8.7 Optional: copy files with scp
-
-`scp` copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Run it on the host, not inside the VM. Copy before section 9, because files you send are written to the VM's disk.
-
-The syntax is `scp source destination`. The side that starts with `user@address:` is the VM, and a path after the colon is relative to your home directory there (an empty path means the home directory itself).
-
-> [!IMPORTANT]
-> Replace `jdoe` with your own login in the commands below.
-
-> [!NOTE]
-> **Run on the host**
->
-> ```bash
-> echo "hello from the host" > hello.txt
-> scp -P 2222 hello.txt jdoe@localhost:
-> scp -P 2222 jdoe@localhost:hello.txt back.txt
-> ```
-
-The first `scp` sends `hello.txt` to the VM, and the second brings it back as `back.txt`. The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`. Add `-r` to copy a directory.
+for scp section, when you can say that this will useful for them in order to
+copy files over to the VM, for example, instead of writing monitoring.sh in the
+VM directly, they should test it in the host machine comfortably using their
+favorite editor, make sure it works, and then copy it over, not be tortured
+having to write it with nano and then have no way to debug it etc
+don't make it this long though
 
 ## 9. Signature and clone
 
