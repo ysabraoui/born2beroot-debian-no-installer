@@ -152,7 +152,7 @@ VBoxManage storageattach "$VM" --storagectl SATA --port 0 --device 0 --type hdd 
 VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvddrive --medium "$ISO"
 ```
 
-The `&&` chain stops at the first failure. If `createvm` complains, the name is already taken by an older VM: remove it (`VBoxManage unregistervm "$VM" --delete`) or change `VM`. `--basefolder` makes VirtualBox create the VM's own folder inside `$DIR` instead of the default `~/VirtualBox VMs`, so the `.vbox` settings file, the logs and any future snapshots go to `$DIR/$VM/`, and so does the disk, since `DISK` points there. The disk is a sparse 4 GB `.vdi`, so it only takes real space on your host as the guest writes to it.
+The `&&` chain stops at the first failure. If `createvm` complains, the name is already taken by an older VM: remove it (`VBoxManage unregistervm "$VM" --delete`) or change `VM`. `--basefolder` makes VirtualBox create the VM's own folder inside `$DIR` instead of the default `~/VirtualBox VMs`, so the `.vbox` settings file, the logs and any future snapshots go to `$DIR/$VM/`, and so does the disk, since `DISK` points there. The disk is a sparse 4 GB `.vdi`, so it only takes real space on your host as the guest writes to it. 4 GB ought to be enough for anybody, as someone may or may not have once said about 640 KB.
 
 The NAT rule forwards host port 2222 to the guest's SSH. It points at guest port 22, where the live system's SSH listens. In 7.3 you repoint it to 4242, where the installed system's SSH listens, so 2222 is the only host port you use in this guide. `127.0.0.1` keeps the forward private to your machine.
 
