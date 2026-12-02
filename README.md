@@ -154,11 +154,11 @@ VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvdd
 
 The `&&` chain stops at the first failure. If `createvm` complains, the name is already taken by an older VM: remove it (`VBoxManage unregistervm "$VM" --delete`) or change `VM`. `--basefolder` makes VirtualBox create the VM's own folder inside `$DIR` instead of the default `~/VirtualBox VMs`, so the `.vbox` settings file, the logs and any future snapshots go to `$DIR/$VM/`, and so does the disk, since `DISK` points there. The disk is a sparse 4 GB `.vdi`, so it only takes real space on your host as the guest writes to it. 4 GB ought to be enough for anybody. The VM gets 1 GB of RAM, which is more than enough for the mandatory part and a sweet spot for the bonus (lighttpd, MariaDB and WordPress).
 
-The NAT rule forwards host port 2222 to the guest's SSH. It points at guest port 22, where the live system's SSH listens. In 7.3 you repoint it to 4242, where the installed system's SSH listens, so 2222 is the only host port you use in this guide. `127.0.0.1` keeps the forward private to your machine.
+The NAT rule forwards host port 2222 to the guest's SSH. It points at guest port 22, where the live system's SSH listens. In 7.2 you repoint it to 4242, where the installed system's SSH listens, so 2222 is the only host port you use in this guide. `127.0.0.1` keeps the forward private to your machine.
 
 ## 3. Boot the live ISO and get SSH
 
-You type into the VirtualBox window only in 3.2, for one Enter keypress at the end of 7.2, and at the disk passphrase prompt in 8.1. Everything else runs over SSH.
+You type into the VirtualBox window only in 3.2, for one Enter keypress at the end of 7.1, and at the disk passphrase prompt in 8.1. Everything else runs over SSH.
 
 ### 3.1 Boot the live ISO
 
@@ -623,15 +623,7 @@ The red prompt disappears and you are back in the live shell.
 
 **📍 Live ISO, as root**
 
-### 7.1 Give the installed system a DNS server
-
-```bash
-echo "nameserver 10.0.2.3" > /mnt/etc/resolv.conf
-```
-
-The installed system has no resolver configured, so we hand it VirtualBox's built-in DNS server for NAT networks. This goes after leaving the chroot because while you are inside, `arch-chroot` puts the live system's resolver file over the target's, so the real file is only reachable from outside.
-
-### 7.2 Unmount and close, in this order
+### 7.1 Unmount and close, in this order
 
 ```bash
 VG=LVMGroup
@@ -650,9 +642,9 @@ The live image then stops at this prompt in the VirtualBox window, and the VM st
 Please remove the live-medium, close the tray (if any) and press ENTER to continue:
 ```
 
-Ignore the part about removing the medium, because you detach the ISO from the host in 7.3, once the VM is off. Switch to the VirtualBox window, press Enter, and wait until the VM has powered off and its window has closed before you go on to 7.3.
+Ignore the part about removing the medium, because you detach the ISO from the host in 7.2, once the VM is off. Switch to the VirtualBox window, press Enter, and wait until the VM has powered off and its window has closed before you go on to 7.2.
 
-### 7.3 Detach the ISO and repoint the SSH forward
+### 7.2 Detach the ISO and repoint the SSH forward
 
 **📍 Host terminal**
 
