@@ -835,36 +835,44 @@ You should land in a shell without being asked for the account password. If you 
 
 ### 8.7 Optional: copy files with scp
 
-**📍 Host terminal**
+`scp` copies files over SSH, and the VM already has it: it comes with the `openssh-server` from 6.7. Copy before section 9, because files you send are written to the VM's disk.
 
-`scp` copies files over the same SSH connection, so the VM needs nothing extra: it comes with the `openssh-server` you installed in 6.7. Run it on the host, never inside the VM, because the NAT forward only goes from the host into the VM. Files you send are written to the VM's disk, so finish all your copying before section 9.
+The syntax is `scp source destination`. The side that starts with `user@address:` is the other machine, and a path after the colon is relative to that machine's home directory (an empty path means the home directory itself). Every command below sits in a box that says where it runs: a blue **host** box or a green **guest** box. The guest is the VM, so run those in your SSH session from 8.2.
 
 > [!IMPORTANT]
-> Replace `jdoe` with your own login in the commands below.
+> Replace `jdoe` with your VM login, and `hostuser` with your login on the host.
 
-Send a file to the VM:
+**From the host.** This always works:
 
-```bash
-echo "hello from the host" > hello.txt
-scp -P 2222 hello.txt jdoe@localhost:
-```
+> [!NOTE]
+> **Run on the host**
+>
+> ```bash
+> echo "hello from the host" > hello.txt
+> scp -P 2222 hello.txt jdoe@localhost:
+> scp -P 2222 jdoe@localhost:hello.txt back.txt
+> ```
 
-Then receive it back under a new name and check it:
+The first `scp` sends `hello.txt` to the VM, and the second brings it back as `back.txt`. The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`. Add `-r` to copy a directory.
 
-```bash
-scp -P 2222 jdoe@localhost:hello.txt hello-back.txt
-cat hello-back.txt
-```
+**From the guest.** This sends a file to the host:
 
-The pattern is `scp [options] source destination`, and whichever side starts with `login@host:` is the VM. A path after the colon is relative to your home directory on the VM, and an empty path means the home directory itself. You log in the same way as with `ssh`: with the password from 6.8, or with no prompt if you did 8.6. Three details to remember:
+> [!TIP]
+> **Run on the guest (the VM)**
+>
+> ```bash
+> echo "hello from the guest" > guest.txt
+> scp guest.txt hostuser@10.0.2.2:
+> ```
 
-- The port option is a capital `-P` for `scp`, while `ssh` uses a lowercase `-p`.
-- Add `-r` to copy a directory, for example `scp -P 2222 -r mydir jdoe@localhost:`.
-- `scp` overwrites the destination without asking.
+`10.0.2.2` is how the VM sees the host in VirtualBox's NAT mode. The first time, type `yes` to accept the host's key, then enter the host password. This only works if the host runs an SSH server, which is often turned off on school computers. If it can't connect, pull the file from the host instead:
 
-As a normal user you can only write inside your own home directory. To put a file somewhere like `/usr/local/bin`, send it to your home directory first, then move it into place with `sudo mv` inside the VM.
-
-When you are done, remove the test files with `rm hello.txt hello-back.txt` on the host and `ssh -p 2222 jdoe@localhost rm hello.txt` for the copy on the VM.
+> [!NOTE]
+> **Run on the host**
+>
+> ```bash
+> scp -P 2222 jdoe@localhost:guest.txt .
+> ```
 
 ## 9. Signature and clone
 
