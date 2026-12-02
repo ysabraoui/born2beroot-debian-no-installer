@@ -482,23 +482,15 @@ PS1='\[\e[01;31m\]chroot@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 
 `DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
 
-### 6.3 Update the package lists
+### 6.3 Locale
 
 **📍 Inside the chroot**
 
 ```bash
-apt update
+apt update && apt -y install locales
 ```
 
 The sources from 5.2 are only a file until `apt update` reads them. From here on, everything you install, the kernel included, comes from the updated suites.
-
-### 6.4 Locale
-
-**📍 Inside the chroot**
-
-```bash
-apt -y install locales
-```
 
 ```bash
 sed -i 's/^# \(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
@@ -507,13 +499,13 @@ locale-gen
 
 The `sed` command removes the leading `# ` from the `en_US.UTF-8 UTF-8` line in `/etc/locale.gen`, and `locale-gen` then builds that locale.
 
-### 6.5 Timezone
+### 6.4 Timezone
 
 ```bash
 ln -sf "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
 ```
 
-### 6.6 Hostname
+### 6.5 Hostname
 
 ```bash
 echo "${LOGIN}42" > /etc/hostname
@@ -530,7 +522,7 @@ EOF
 
 This heredoc delimiter is not quoted, unlike the later ones, on purpose: it lets the shell fill in `${LOGIN}`.
 
-### 6.7 Disk unlock configuration
+### 6.6 Disk unlock configuration
 
 **📍 Inside the chroot**
 
@@ -544,7 +536,7 @@ apt -y install cryptsetup-initramfs lvm2
 echo "sda5_crypt LABEL=cryptroot none luks,initramfs" > /etc/crypttab
 ```
 
-### 6.8 SSH on port 4242
+### 6.7 SSH on port 4242
 
 ```bash
 apt -y install openssh-server
@@ -560,7 +552,7 @@ systemctl enable ssh
 
 The subject requires port 4242 and no SSH login as root. The drop-in file in `sshd_config.d` overrides the defaults without touching the main config.
 
-### 6.9 Users and passwords
+### 6.8 Users and passwords
 
 ```bash
 groupadd user42
@@ -582,7 +574,7 @@ These are placeholders until the password policy is in place (see section 11).
 > [!TIP]
 > Don't think too hard about these two. Pick something simple and short, because the subject makes you change both the root password and your user's password once the password policy is in place, so they won't stay. Just remember them until then.
 
-### 6.10 sudo
+### 6.9 sudo
 
 ```bash
 apt -y install sudo
@@ -590,21 +582,21 @@ apt -y install sudo
 
 Your user is already in the `sudo` group, which is enough for sudo to work. Hardening its rules comes later.
 
-### 6.11 Kernel and bootloader
+### 6.10 Kernel and bootloader
 
 ```bash
 apt -y install grub-pc
 apt -y install linux-image-amd64
 ```
 
-Installing the kernel generates the initramfs using the `crypttab` from 6.7, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
+Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
 
 ```bash
 grub-install --target=i386-pc /dev/sda
 update-grub
 ```
 
-### 6.12 Network
+### 6.11 Network
 
 ```bash
 cat > /etc/systemd/network/20-wired.network <<'EOF'
@@ -619,7 +611,7 @@ systemctl enable systemd-networkd
 
 systemd-networkd will request an address by DHCP on any wired interface whose name starts with `en`, which covers the NIC VirtualBox gives you. VirtualBox's NAT hands out 10.0.2.15.
 
-### 6.13 Leave the chroot
+### 6.12 Leave the chroot
 
 ```bash
 exit
@@ -705,7 +697,7 @@ Type the LUKS passphrase and wait until the login prompt appears. Do not log in 
 ssh -p 2222 jdoe@localhost
 ```
 
-Expect `ssh` to refuse with "REMOTE HOST IDENTIFICATION HAS CHANGED": the key your host stored in 3.3 belongs to the live ISO, not to the installed system. Run the fix from the box below, then connect again, accept the new fingerprint and enter the user password you set in 6.9. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
+Expect `ssh` to refuse with "REMOTE HOST IDENTIFICATION HAS CHANGED": the key your host stored in 3.3 belongs to the live ISO, not to the installed system. Run the fix from the box below, then connect again, accept the new fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
 
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
@@ -838,7 +830,7 @@ This is a convenience for your own work on the VM. Skip it if you don't care abo
 ssh-copy-id -p 2222 jdoe@localhost
 ```
 
-The first line creates a key pair on your host, but only if you don't already have one (it asks for an optional passphrase, and pressing Enter twice means none). `ssh-copy-id` logs in once with the password from 6.9 and appends your public key to `~jdoe/.ssh/authorized_keys` on the VM, with the right permissions. Check that it worked:
+The first line creates a key pair on your host, but only if you don't already have one (it asks for an optional passphrase, and pressing Enter twice means none). `ssh-copy-id` logs in once with the password from 6.8 and appends your public key to `~jdoe/.ssh/authorized_keys` on the VM, with the right permissions. Check that it worked:
 
 ```bash
 ssh -p 2222 jdoe@localhost
@@ -912,7 +904,7 @@ The installed system is deliberately bare. Install what you will need for the re
 Whichever you pick, be ready to explain it at the defense.
 
 > [!IMPORTANT]
-> Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.9 are placeholders.
+> Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.8 are placeholders.
 
 ---
 
