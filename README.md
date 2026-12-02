@@ -19,7 +19,7 @@ The Debian installer works fine. This guide exists because building the system b
 - **You know where everything came from.** After a GUI install you look at the finished system and can't tell how each piece got there: which step created that partition, that user, that config file. Here every component exists because of a command you ran, so you can trace anything on the machine back to the line that made it, and inspect or understand it by reading that line.
 - **The most minimal Debian possible.** `--variant=minbase` is the smallest set debootstrap offers: the essential packages plus what `apt` needs, nothing else. The installer starts from a bigger default set and adds its own helper packages and recommended packages on top, even when you untick every task, and you only find out later what ended up on your machine. Here every extra package is one you typed yourself, so you can explain it. Fewer packages also means less to update and less to attack.
 - **It is a real skill.** When a server refuses to boot, the usual fix is to boot a live ISO, unlock the disk, activate LVM, enter a chroot and reinstall GRUB. You do exactly that here, so it won't be new to you the day you need it.
-- **Bragging rights.** You can brag that you installed Debian the hardcore way.
+- **Bragging rights.** You get to say you installed Debian the hardcore way.
 
 ## Contents
 
@@ -894,10 +894,11 @@ Whichever you pick, be ready to explain it at the defense.
 > [!NOTE]
 > **This is where the guide ends, and where you take over.**
 >
-> This guide was never meant to hold your hand through the whole Born2beRoot
-> project. It only gives you another way to install Debian. What you have now
-> is an encrypted, minimal base system. Everything else the subject asks for is
-> yours to do: the firewall, the password policy, the sudo rules,
+> If you made it here, you skipped the installer and ended up with a working,
+> encrypted, minimal Debian that you built yourself and can tinker with. That
+> is all this guide was meant to give you. It was never meant to hold your hand
+> through the whole Born2beRoot project. Everything else the subject asks for
+> is yours to do: the firewall, the password policy, the sudo rules,
 > `monitoring.sh`, the README and, if you go for it, the bonus. Read the subject
 > again, go through it item by item, and make sure you can explain every choice
 > at the defense.
