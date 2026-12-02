@@ -107,7 +107,7 @@ flowchart LR
 | `VG` | LVM volume group name | `LVMGroup` | section 4 |
 | `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | section 4 |
 | `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `jdoe` | section 6 |
-| `CODENAME` | Debian release name, read from the live ISO | `trixie` | sections 5 and 6 |
+| `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
 | `TIMEZONE` | a name from the tz database | `Africa/Casablanca` | section 6 |
 | `DIR` | the one host folder that holds everything VirtualBox-related: ISO, VM config, disk, clone (host side) | `$HOME/goinfre/born2beroot` | section 2 |
 | `VM` | VM name, used by every `VBoxManage` call (host side) | `b2b-debian` | section 2 |
@@ -435,7 +435,18 @@ I: Base system installed successfully.
 
 </details>
 
-### 5.2 Generate the fstab
+### 5.2 Add the updates and security suites
+
+```bash
+cat >> /mnt/etc/apt/sources.list <<EOF
+deb http://deb.debian.org/debian ${CODENAME}-updates main
+deb http://security.debian.org/debian-security ${CODENAME}-security main
+EOF
+```
+
+`debootstrap` only configures the main suite, so `/mnt/etc/apt/sources.list` holds a single line right now. The Debian installer would also add the `updates` and `security` suites. Without them, this system would never receive security fixes, so add them before installing anything else. The heredoc delimiter is not quoted, on purpose, so the shell fills in `${CODENAME}`, which is still set from 5.1. Check with `cat /mnt/etc/apt/sources.list`: it should list three lines.
+
+### 5.3 Generate the fstab
 
 ```bash
 genfstab -U /mnt > /mnt/etc/fstab
@@ -471,22 +482,15 @@ PS1='\[\e[01;31m\]chroot@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 
 `DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
 
-### 6.3 Package sources
+### 6.3 Update the package lists
 
 **📍 Inside the chroot**
 
-`debootstrap` only configures the main suite, so `/etc/apt/sources.list` holds a single line right now. The Debian installer would also add the `updates` and `security` suites. Without them, this system would never receive security fixes, so add them before installing anything else:
-
 ```bash
-CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
-cat >> /etc/apt/sources.list <<EOF
-deb http://deb.debian.org/debian ${CODENAME}-updates main
-deb http://security.debian.org/debian-security ${CODENAME}-security main
-EOF
 apt update
 ```
 
-`CODENAME` is read again because the chroot is a new shell, and the variable from section 5 did not come along. The heredoc delimiter is not quoted, on purpose, so the shell fills in `${CODENAME}`. `apt update` refreshes the package lists, so everything installed from here on, the kernel included, comes from the updated suites. Check with `cat /etc/apt/sources.list`: it should now list three lines.
+The sources from 5.2 are only a file until `apt update` reads them. From here on, everything you install, the kernel included, comes from the updated suites.
 
 ### 6.4 Locale
 
