@@ -115,7 +115,7 @@ flowchart LR
 
 **📍 Host terminal**
 
-Everything this guide creates on the host lives in one folder, `~/goinfre/born2beroot/`: the ISO, the VM's settings file and logs, its disk, and the clone from section 9. To clean up, unregister the VMs with `VBoxManage unregistervm "$VM" --delete` (and remove your evaluator clone the same way, or from the VirtualBox GUI), then delete the folder.
+Everything this guide creates on the host lives in one folder, `~/goinfre/born2beroot/`: the ISO, the VM's settings file and logs, and its disk. To clean up, unregister the VM with `VBoxManage unregistervm "$VM" --delete`, then delete the folder.
 
 > [!NOTE]
 > **Not on a 42 cluster machine?** `~/goinfre` is only the 42 convention for a big, non-synced folder. On your own computer it is just a folder that gets created for you, so every command here works as written.
@@ -885,7 +885,7 @@ Paste the result into `signature.txt`. Then make the clone the evaluator will us
 <details>
 <summary>Wipe the VM and start from zero</summary>
 
-If something went wrong and the VM is beyond saving and you want a clean slate, this deletes the VM and its disk. The ISO stays where it is, so you do not download it again. It does not touch the evaluator clone from section 9: if you made one, deleting it is up to you (in the VirtualBox GUI, right-click it, then **Remove**, then **Delete all files**).
+If something went wrong and the VM is beyond saving and you want a clean slate, this deletes the VM and its disk. The ISO stays where it is, so you do not download it again.
 
 **📍 Host terminal**
 
