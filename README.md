@@ -922,7 +922,7 @@ The installed system is deliberately bare. Install what you will need for the re
 Whichever you pick, be ready to explain it at the defense.
 
 > [!IMPORTANT]
-> Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.8 are placeholders.
+> Once the password policy is in place, the subject requires you to change the passwords of the accounts on the machine, root included. The ones you set in 6.8 are placeholders. This does not include the disk encryption passphrase from 4.4, which stays as it is.
 
 ---
 
