@@ -723,6 +723,8 @@ Replace `jdoe` with your own login again. The brackets are needed because the po
 hostname
 id
 head -n 2 /etc/os-release
+systemctl is-enabled ssh apparmor
+systemctl is-active ssh apparmor
 ```
 
 <details>
@@ -735,6 +737,10 @@ jdoe42
 uid=1000(jdoe) gid=1001(jdoe) groups=1001(jdoe),27(sudo),1000(user42)
 PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
 NAME="Debian GNU/Linux"
+enabled
+enabled
+active
+active
 ```
 
 </details>
