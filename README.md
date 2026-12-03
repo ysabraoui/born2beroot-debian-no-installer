@@ -152,6 +152,31 @@ VBoxManage storageattach "$VM" --storagectl SATA --port 0 --device 0 --type hdd 
 VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvddrive --medium "$ISO"
 ```
 
+<details>
+<summary>Expected last line</summary>
+
+```text
+Medium created. UUID: 50ae5663-0822-4837-8ad2-5645b977d834
+```
+
+Your UUID will be different, what matters is the `Medium created` line, which comes from `createmedium`. `storageattach` prints nothing when it succeeds, so nothing comes after it.
+
+</details>
+
+<details>
+<summary>Troubleshooting: the chain stopped with an error</summary>
+
+Wipe the VM with [section 10](#10-start-over), then delete the downloaded ISO and VirtualBox's per-user settings:
+
+```bash
+rm -f "$ISO"
+rm -rf ~/.config/VirtualBox
+```
+
+Then start again from [2.1](#21-download-the-live-iso). Deleting `~/.config/VirtualBox` makes VirtualBox forget every VM and disk registered under your user (the files stay on disk), so only do it if you have no other VMs you care about.
+
+</details>
+
 The `&&` chain stops at the first failure. If `createvm` complains, the name is already taken by an older VM: remove it (`VBoxManage unregistervm "$VM" --delete`) or change `VM`. `--basefolder` makes VirtualBox create the VM's own folder inside `$DIR` instead of the default `~/VirtualBox VMs`, so the `.vbox` settings file, the logs and any future snapshots go to `$DIR/$VM/`, and so does the disk, since `DISK` points there. The disk is a sparse 4 GB `.vdi`, so it only takes real space on your host as the guest writes to it. 4 GB ought to be enough for anybody. The VM gets 1 GB of RAM, which is more than enough for the mandatory part and a sweet spot for the bonus (lighttpd, MariaDB and WordPress).
 
 The NAT rule forwards host port 2222 to the guest's SSH. It points at guest port 22, where the live system's SSH listens. In 7.2 you repoint it to 4242, where the installed system's SSH listens, so 2222 is the only host port you use in this guide. `127.0.0.1` keeps the forward private to your machine.
