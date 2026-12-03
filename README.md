@@ -29,7 +29,7 @@ The Debian installer works fine. This guide exists because building the system b
 7. [Shut down and detach the ISO](#7-shut-down-and-detach-the-iso)
 8. [First boot](#8-first-boot)
 9. [Signature and clone](#9-signature-and-clone)
-10. [Start over](#10-start-over)
+10. [Start over (only if something went wrong)](#10-start-over)
 11. [What's next](#11-whats-next)
 
 ## 1. Before you start
@@ -910,8 +910,11 @@ Paste the result into `signature.txt`. Then make the clone the evaluator will us
 
 ## 10. Start over
 
+> [!CAUTION]
+> **This is not a step of the install. Do not run it as part of the normal flow.** Section 10 is only for when something went wrong and you want to throw the VM away. It deletes the VM and its disk for good. If you just finished section 9, stop here: running this would destroy the VM whose `.vdi` you hashed for `signature.txt`.
+
 <details>
-<summary>Wipe the VM and start from zero</summary>
+<summary>Only if something went wrong: wipe the VM and start from zero</summary>
 
 If something went wrong and the VM is beyond saving and you want a clean slate, this deletes the VM and its disk. The ISO stays where it is, so you do not download it again.
 
