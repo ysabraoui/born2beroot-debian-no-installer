@@ -138,6 +138,9 @@ This fetches the current standard live image (around 2 GB). `DIR` is the project
 
 ### 2.2 Create the VM
 
+> [!NOTE]
+> This block replaces a lot of clicking: the New VM wizard, then the Settings dialog for memory, storage and the port forward. It is still worth building a throwaway VM through the GUI at least once (give it a different name from `b2b-debian`), so you know where each of these settings lives and what it does. The NAT port forward, for example, is in the VM's **Settings > Network > Adapter 1**: with "Attached to" set to **NAT**, expand **Advanced** and click **Port Forwarding**. It is the same rule that the `--natpf1` line below creates, and 7.2 changes it later. You will want that knowledge the day you need to inspect or change something, and the GUI is also where you make the clone in section 9.
+
 ```bash
 VM=b2b-debian
 DISK="$DIR/$VM/$VM.vdi"
