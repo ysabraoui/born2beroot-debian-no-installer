@@ -634,7 +634,7 @@ EOF
 systemctl enable systemd-networkd
 ```
 
-systemd-networkd will request an address by DHCP on any wired interface whose name starts with `en`, which covers the NIC VirtualBox gives you. VirtualBox's NAT hands out 10.0.2.15.
+systemd-networkd will request an address by DHCP on any wired interface whose name starts with `en`, which covers the NIC VirtualBox gives you.
 
 ### 6.12 Leave the chroot
 
